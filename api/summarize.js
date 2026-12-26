@@ -3,6 +3,12 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
+  if (!process.env.GEMINI_API_KEY) {
+    return res.status(200).json({
+      summary: "Gagal membuat ringkasan: GEMINI_API_KEY belum terbaca di server Vercel.",
+    });
+  }
+
   const { reviews } = req.body;
   if (!reviews || reviews.length === 0) {
     return res.status(200).json({
@@ -27,10 +33,21 @@ export default async function handler(req, res) {
         }),
       },
     );
+
     const data = await response.json();
-    const summary = data.candidates?.[0]?.content?.parts?.[0]?.text || "Gagal membuat ringkasan.";
+
+    if (!response.ok || !data.candidates?.[0]?.content?.parts?.[0]?.text) {
+      const errorMsg = data.error?.message || "Respons Gemini kosong.";
+      console.error("Gemini API Error:", JSON.stringify(data));
+      return res.status(200).json({
+        summary: `Gagal membuat ringkasan: ${errorMsg}`,
+      });
+    }
+
+    const summary = data.candidates[0].content.parts[0].text;
     return res.status(200).json({ summary });
   } catch (error) {
+    console.error("Server Error:", error);
     return res.status(500).json({ error: "Terjadi kesalahan pada server AI." });
   }
 }
