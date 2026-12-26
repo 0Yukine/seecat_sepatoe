@@ -44,7 +44,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const summary = data.candidates[0].content.parts[0].text;
+    const summary = data.candidates[0].content.parts[0].text.replace(/\*/g, "");
     return res.status(200).json({ summary });
   } catch (error) {
     console.error("Server Error:", error);
