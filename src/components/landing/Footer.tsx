@@ -24,23 +24,62 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-base">Navigasi</h4>
             <ul className="space-y-2 text-sm opacity-75">
-              <li><a href="#beranda" className="hover:opacity-100 hover:text-primary-glow">Beranda</a></li>
-              <li><a href="#layanan" className="hover:opacity-100 hover:text-primary-glow">Layanan</a></li>
-              <li><a href="#galeri" className="hover:opacity-100 hover:text-primary-glow">Galeri</a></li>
-              <li><a href="#testimoni" className="hover:opacity-100 hover:text-primary-glow">Testimoni</a></li>
-              <li><a href="#faq" className="hover:opacity-100 hover:text-primary-glow">FAQ</a></li>
+              <li>
+                <a href="#beranda" className="hover:opacity-100 hover:text-primary-glow">
+                  Beranda
+                </a>
+              </li>
+              <li>
+                <a href="#layanan" className="hover:opacity-100 hover:text-primary-glow">
+                  Layanan
+                </a>
+              </li>
+              <li>
+                <a href="#galeri" className="hover:opacity-100 hover:text-primary-glow">
+                  Galeri
+                </a>
+              </li>
+              <li>
+                <a href="#testimoni" className="hover:opacity-100 hover:text-primary-glow">
+                  Testimoni
+                </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:opacity-100 hover:text-primary-glow">
+                  FAQ
+                </a>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4 text-base">Kontak</h4>
             <ul className="space-y-3 text-sm opacity-80">
-              <li className="flex gap-2"><MapPin className="w-4 h-4 mt-0.5 shrink-0 text-primary-glow" />{SITE.address}</li>
-              <li className="flex gap-2"><Phone className="w-4 h-4 mt-0.5 shrink-0 text-primary-glow" />
-                <a href={waLink()} target="_blank" rel="noopener noreferrer" className="hover:text-primary-glow">+{SITE.whatsapp}</a>
+              <li className="flex gap-2">
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-primary-glow" />
+                {SITE.address}
               </li>
-              <li className="flex gap-2"><Instagram className="w-4 h-4 mt-0.5 shrink-0 text-primary-glow" />
-                <a href={`https://instagram.com/${SITE.instagram}`} target="_blank" rel="noopener noreferrer" className="hover:text-primary-glow">@{SITE.instagram}</a>
+              <li className="flex gap-2">
+                <Phone className="w-4 h-4 mt-0.5 shrink-0 text-primary-glow" />
+                <a
+                  href={waLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary-glow"
+                >
+                  +{SITE.whatsapp}
+                </a>
+              </li>
+              <li className="flex gap-2">
+                <Instagram className="w-4 h-4 mt-0.5 shrink-0 text-primary-glow" />
+                <a
+                  href={`https://instagram.com/${SITE.instagram}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary-glow"
+                >
+                  @{SITE.instagram}
+                </a>
               </li>
             </ul>
           </div>
